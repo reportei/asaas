@@ -13,7 +13,7 @@ class Payment extends Api
 
     public function getById($id)
     {
-        $url = parent::getUrl() . '/' . $id;
+        $url = parent::getResourceUrl($id);
         $response = parent::get($url);
         return $response;
     }
@@ -34,14 +34,14 @@ class Payment extends Api
 
     public function getBarcode($id)
     {
-        $url = parent::getUrl() . '/' . $id . '/identificationField';
+        $url = parent::getResourceUrl($id, '/identificationField');
         $response = parent::get($url);
         return $response;
     }
 
     public function getQRCode($id)
     {
-        $url = parent::getUrl() . '/' . $id . '/pixQrCode';
+        $url = parent::getResourceUrl($id, '/pixQrCode');
         $response = parent::get($url);
         return $response;
     }
@@ -55,28 +55,28 @@ class Payment extends Api
 
     public function update($id, $data)
     {
-        $url = parent::getUrl() . '/' . $id;
+        $url = parent::getResourceUrl($id);
         $response = parent::post($url, $data);
         return $response;
     }
 
     public function payWithCreditCard($id, $data)
     {
-        $url = parent::getUrl() . '/' . $id . '/payWithCreditCard';
+        $url = parent::getResourceUrl($id, '/payWithCreditCard');
         $response = parent::post($url, $data);
         return $response;
     }
 
     public function refund($id, $data)
     {
-        $url = parent::getUrl() . '/' . $id . '/refund';
+        $url = parent::getResourceUrl($id, '/refund');
         $response = parent::post($url, $data);
         return $response;
     }
     
     public function delete($id)
     {
-        $url = parent::getUrl() . '/' . $id;
+        $url = parent::getResourceUrl($id);
         $response = parent::delete($url);
         return $response;
     }

@@ -3,6 +3,7 @@
 namespace Reportei\Asaas\Services;
 
 use GuzzleHttp\Client;
+use InvalidArgumentException;
 
 class Api
 {
@@ -10,6 +11,7 @@ class Api
     const BASE_URL_SANDBOX = "https://sandbox.asaas.com/api";
     const VERSION = "v3";
     const PAGE_SIZE = 100;
+    const RESOURCE_ID_PATTERN = '/\A[A-Za-z0-9_-]{1,255}\z/';
 
     protected $accessToken;
     protected $sandbox;
@@ -28,6 +30,30 @@ class Api
     {
         $baseUrl = $this->sandbox ? self::BASE_URL_SANDBOX : self::BASE_URL_PRODUCTION;
         return $baseUrl . '/' . self::VERSION . '/' . $this->endPoint;
+    }
+
+    protected function getResourceUrl($id, $suffix = '')
+    {
+        if (!(is_string($id) || is_int($id)) || !preg_match(self::RESOURCE_ID_PATTERN, (string) $id)) {
+            throw new InvalidArgumentException('Invalid Asaas resource id.');
+        }
+
+        $collectionUrl = $this->getUrl();
+        $url = $collectionUrl . '/' . $id . $suffix;
+
+        $resourcePath = parse_url($collectionUrl, PHP_URL_PATH) . '/' . $id;
+        $path = parse_url($url, PHP_URL_PATH);
+        if (
+            !is_string($path)
+            || parse_url($url, PHP_URL_QUERY) !== null
+            || parse_url($url, PHP_URL_FRAGMENT) !== null
+            || preg_match('#/\.{1,2}(/|$)#', $path)
+            || ($path !== $resourcePath && strpos($path, $resourcePath . '/') !== 0)
+        ) {
+            throw new InvalidArgumentException('Asaas resource URL escapes its collection.');
+        }
+
+        return $url;
     }
 
     public function getHeaders()

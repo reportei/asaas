@@ -13,7 +13,7 @@ class Subscription extends Api
 
     public function getById($id)
     {
-        $url = parent::getUrl() . '/' . $id;
+        $url = parent::getResourceUrl($id);
         $response = parent::get($url);
         return $response->object === "subscription" ? $response : null;
     }
@@ -34,7 +34,7 @@ class Subscription extends Api
 
     public function getAllPaymentsById($id)
     {
-        $url = parent::getUrl() . '/' . $id . '/payments';
+        $url = parent::getResourceUrl($id, '/payments');
         $response = parent::getWithPagination($url);
         return $response;
     }
@@ -48,14 +48,14 @@ class Subscription extends Api
 
     public function update($id, $data)
     {
-        $url = parent::getUrl() . '/' . $id;
+        $url = parent::getResourceUrl($id);
         $response = parent::post($url, $data);
         return $response;
     }
 
     public function delete($id)
     {
-        $url = parent::getUrl() . '/' . $id;
+        $url = parent::getResourceUrl($id);
         $response = parent::delete($url);
         return $response;
     }
