@@ -13,28 +13,28 @@ class Installment extends Api
 
     public function getById($id)
     {
-        $url = parent::getUrl() . '/' . $id;
+        $url = parent::getResourceUrl($id);
         $response = parent::get($url);
         return $response;
     }
 
     public function getAllPayments($id)
     {
-        $url = parent::getUrl() . '/' . $id . '/payments';
+        $url = parent::getResourceUrl($id, '/payments');
         $response = parent::getWithPagination($url);
         return $response;
     }
 
     public function refund($id)
     {
-        $url = parent::getUrl() . '/' . $id . '/refund';
+        $url = parent::getResourceUrl($id, '/refund');
         $response = parent::post($url);
         return $response;
     }
     
     public function delete($id)
     {
-        $url = parent::getUrl() . '/' . $id;
+        $url = parent::getResourceUrl($id);
         $response = parent::delete($url);
         return $response;
     }

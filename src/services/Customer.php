@@ -13,7 +13,7 @@ class Customer extends Api
 
     public function getById($id)
     {
-        $url = parent::getUrl() . '/' . $id;
+        $url = parent::getResourceUrl($id);
         $response = parent::get($url);
         return $response;
     }
@@ -41,7 +41,7 @@ class Customer extends Api
 
     public function getAllNotifications($id)
     {
-        $url = parent::getUrl() . '/' . $id . '/notifications';
+        $url = parent::getResourceUrl($id, '/notifications');
         $response = parent::get($url);
         return $response;
     }
@@ -55,21 +55,21 @@ class Customer extends Api
 
     public function update($id, $data)
     {
-        $url = parent::getUrl() . '/' . $id;
+        $url = parent::getResourceUrl($id);
         $response = parent::post($url, $data);
         return $response;
     }
 
     public function delete($id)
     {
-        $url = parent::getUrl() . '/' . $id;
+        $url = parent::getResourceUrl($id);
         $response = parent::delete($url);
         return $response;
     }
 
     public function restore($id)
     {
-        $url = parent::getUrl() . '/' . $id . '/restore';
+        $url = parent::getResourceUrl($id, '/restore');
         $response = parent::post($url);
         return $response;
     }
